@@ -1,0 +1,84 @@
+# A release, from a tag: git tag v0.1.0 && git push origin v0.1.0
+#   1. runs the tests (ci.yml);
+#   2. checks that the tag is the version RamanApp.m states;
+#   3. builds RamanSuite.mlappinstall with tools/buildApp (which also refuses
+#      to build if Contents.m or docs/CHANGELOG.md disagree on the version);
+#   4. publishes a GitHub release with the .mlappinstall attached and the
+#      version's docs/CHANGELOG.md section as its notes.
+#
+#   Like ci.yml, runs only while the repository is public; in a private one
+#   the tests are skipped and so are the build and the release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  build:
+    name: Build the app installer
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches RamanApp.Version
+        id: version
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          v=$(sed -nE 's/.*Version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' RamanApp.m | head -1)
+          echo "tag: $tag   RamanApp.Version: $v"
+          if [ "$tag" != "$v" ]; then
+            echo "The tag says $tag but RamanApp.Version is $v; set the version and tag again."
+            exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2024b
+      - name: Build RamanSuite.mlappinstall
+        uses: matlab-actions/run-command@v2
+        with:
+          command: addpath tools, buildApp(OutputDir=fullfile(pwd, "dist"))
+      - name: Release notes from docs/CHANGELOG.md
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v h="## $v" '
+            index($0, h) == 1 { on = 1; next }
+            on && /^## / { exit }
+            on { print }
+          ' docs/CHANGELOG.md > dist/notes.md
+          test -s dist/notes.md || echo "RamanSuite for MATLAB $v" > dist/notes.md
+          cat dist/notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RamanSuite-${{ github.ref_name }}
+          path: |
+            dist/RamanSuite.mlappinstall
+            dist/notes.md
+
+  publish:
+    name: Publish the GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RamanSuite-${{ github.ref_name }}
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: RamanSuite for MATLAB ${{ needs.build.outputs.version }}
+          body_path: dist/notes.md
+          files: dist/RamanSuite.mlappinstall

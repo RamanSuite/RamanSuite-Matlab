@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use RamanSuite in your research, please cite it as below, giving the version you used."
+type: software
+title: "RamanSuite for MATLAB: Raman spectroscopy analysis from raw counts to physics"
+version: "0.1.0"
+date-released: "2026-12-29"
+license: MIT
+authors:
+  - family-names: Farswan
+    given-names: Shubham
+    affiliation: "Q² Lab, Department of Physics, Indian Institute of Technology Delhi"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: Sen
+    given-names: Kaushik
+    affiliation: "Q² Lab, Department of Physics, Indian Institute of Technology Delhi"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/RamanSuite/RamanSuite-Matlab"
+# doi: "10.5281/zenodo.0000000"     # once a release is archived on Zenodo
+keywords:
+  - Raman spectroscopy
+  - spectral fitting
+  - lineshape analysis
+  - anharmonic phonon decay
+  - MATLAB
+abstract: >-
+  RamanSuite loads a series of Raman spectra, corrects them (dark, cosmic rays,
+  instrument response, wavenumber calibration, Bose-Einstein factor, baseline),
+  fits a composite model of peaks and backgrounds to every spectrum with bounds,
+  ties and standard errors, tracks each peak across the series, and fits its
+  temperature dependence with anharmonic-decay and order-parameter models.
+# preferred-citation:
+#   type: article
+#   authors: [...]
+#   title: "..."
+#   journal: "..."
+#   year: 2027
+#   doi: "..."

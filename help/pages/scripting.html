@@ -1,0 +1,42 @@
+<h1>Using RamanSuite from MATLAB</h1>
+<p>With the add-on or the source folder, everything the window does can also be done from the
+command line or a script: for a hundred samples processed the same way, or for an analysis
+the window does not offer. (The standalone program has no MATLAB command line; use
+<i>Your own script</i> in 6 Figures and <i>Your analysis</i> in 5 Physics there.)</p>
+
+<h2>Driving the window</h2>
+<pre class="tree">app = RamanApp;                          % the window
+app.Ctrl.folder.Value = "D:\data\TFO";   % any control, by name
+app.doScan();                            % 1 Data: Scan folder
+app.addTerm("lorentzian");               % 3 Fit: Add peak
+app.doFitAll();                          % Fit all
+app.Stages.fit.doFinalFit(Confirm=false);
+app.doTrack();                           % 4 Peaks
+app.Stages.report.writeDraft(Confirm=false);
+app.Stages.report.publish(["pdf" "tex"]);</pre>
+
+<h2>The library underneath</h2>
+<pre class="tree">S = raman.io.scanFolder("D:\data\TFO", Pattern="*.txt");   % a SpectrumSet
+S = S.sortBy("Temperature");
+S = raman.correct.boseCorrect(S);                          % chi''(omega)
+S = raman.clean.deletePoints(S, [518 522], How="bridge");
+
+M = raman.fit.Model();                                     % a model
+M = M.add("linear");  M = M.add("lorentzian", Label="Ag1");
+R = raman.fit.fitSpectrum(S.get(1), M, Range=[150 500]);   % one fit
+R.paramTable()                                             % values, errors, CI
+F = raman.fit.fitSet(S, M, Range=[150 500]);              % the whole series
+
+c = raman.model.fromExpression("background", "myTail", "A*exp(-x/tau) + c0");
+raman.figures.studio(spec, figure);                        % any figure
+d = raman.report.draft(app, folder);                       % a report document</pre>
+<p>Every function has its own help: <code>help raman.fit.fitSpectrum</code>,
+<code>doc raman.SpectrumSet</code>.</p>
+
+<h2>Getting results out</h2>
+<ul>
+<li><span class="ui">Send to MATLAB</span> (4 Peaks, 5 Physics) and <span class="ui">Send tables to
+workspace</span> (3 Fit) put the tables in the base workspace.</li>
+<li>Every result is also a CSV in the project folder.</li>
+</ul>
+<p class="see">See also: <a data-page="extending">Extending RamanSuite</a></p>

@@ -1,0 +1,27 @@
+# notes for the developers only, never published (plan, design, AGENTS.md)
+development-docs/
+
+# written by tools/buildApp for the packager, with this computer's paths in it
+*.prj
+# written while the user guide is made
+help/_guide.html
+
+# MATLAB autosaves and caches
+*.asv
+*.autosave
+*.m~
+slprj/
+codegen/
+
+# Build output
+/standalone/
+/dist/
+*.mlappinstall
+*.mltbx
+*.mex*
+
+# Run output
+/output/
+/tmp/
+examples/TbFeO3/project/
+examples/TbFeO3/data/
