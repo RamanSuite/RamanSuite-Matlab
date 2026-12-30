@@ -3,7 +3,7 @@
 #   2. checks that the tag is the version RamanApp.m states;
 #   3. builds the app installer twice with tools/buildApp (which also refuses
 #      to build if Contents.m or docs/CHANGELOG.md disagree on the version):
-#        RamanSuite-R2024b.mlappinstall  built in R2024b, for R2024b and R2025a
+#        RamanSuite-R2024b.mlappinstall  built in R2024b, for R2024b
 #        RamanSuite-R2025b.mlappinstall  built in R2025b, for R2025b and later
 #      An installer asks for at least the MATLAB that built it, so each
 #      installs only where it belongs. Both are the same app: installing one
@@ -69,7 +69,7 @@ jobs:
             on { print }
           ' docs/CHANGELOG.md > dist/notes.md
           test -s dist/notes.md || echo "RamanSuite for MATLAB $v" > dist/notes.md
-          printf '\n### Which file\n\n* **RamanSuite-R2025b.mlappinstall**: MATLAB R2025b and later.\n* **RamanSuite-R2024b.mlappinstall**: MATLAB R2024b and R2025a.\n' >> dist/notes.md
+          printf '\n### Which file\n\n* **RamanSuite-R2025b.mlappinstall**: MATLAB R2025b and later.\n* **RamanSuite-R2024b.mlappinstall**: MATLAB R2024b.\n' >> dist/notes.md
           cat dist/notes.md
       - uses: actions/upload-artifact@v4
         with:

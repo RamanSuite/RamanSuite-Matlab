@@ -11,7 +11,7 @@ it. Six stages, all live.
 
 ## Install
 
-**Version 0.1.1.** Double-click the installer for your MATLAB (`RamanSuite-R2025b.mlappinstall` for R2025b and later, `RamanSuite-R2024b.mlappinstall` for R2024b and R2025a), or in MATLAB use
+**Version 0.1.1.** Double-click the installer for your MATLAB (`RamanSuite-R2025b.mlappinstall` for R2025b and later, `RamanSuite-R2024b.mlappinstall` for R2024b), or in MATLAB use
 **Add-Ons ▸ Install from File**. RamanSuite then appears in the **Apps** tab:
 one click to launch, no path to set, nothing to remember.
 

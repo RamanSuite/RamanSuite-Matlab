@@ -8,7 +8,7 @@ Newest first. Each release is a `## <version> · <day> <Month> <year>` section, 
 ### In this release
 
 * MATLAB R2025b: the windows keep RamanSuite's colours when MATLAB follows a dark Windows theme (they turned dark, with black plots and an unreadable menu bar).
-* Two installers: `RamanSuite-R2025b.mlappinstall` for R2025b and later, `RamanSuite-R2024b.mlappinstall` for R2024b and R2025a.
+* Two installers: `RamanSuite-R2025b.mlappinstall` for R2025b and later, `RamanSuite-R2024b.mlappinstall` for R2024b.
 * Check for updates downloads the installer for the MATLAB it runs in.
 
 ## 0.1.0 · 29 December 2026

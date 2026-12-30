@@ -24,7 +24,7 @@ releases are not tested. Each release has an installer for each:
 | Your MATLAB | Installer |
 |---|---|
 | R2025b and later | `RamanSuite-R2025b.mlappinstall` |
-| R2024b, R2025a | `RamanSuite-R2024b.mlappinstall` |
+| R2024b | `RamanSuite-R2024b.mlappinstall` |
 
 No toolbox is required. Each one below is used when present, and a fallback
 takes over when it is not:
