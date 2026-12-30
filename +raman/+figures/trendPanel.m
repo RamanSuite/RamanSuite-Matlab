@@ -55,6 +55,7 @@ end
 ax = opts.Axes;
 if isempty(ax)
     f = figure(Color="w", Units="inches", Position=[1 1 5.0 3.9]);
+    raman.app.ui.Theme.claim(f, "light");
     ax = axes(f); %#ok<LAXES>
 end
 % Not cla: the band and the extrapolations below are drawn with their handles

@@ -43,6 +43,7 @@ classdef SettingsWindow < handle
             th = raman.app.ui.Theme.colors();
             f = uifigure(Name="Settings", Position=RamanApp.fitToScreen([820 660]), ...
                 Color=th.Workspace, Resize="on");
+            raman.app.ui.Theme.claim(f);
             movegui(f, "center");
             obj.Fig = obj.App.own(f);
             g = uigridlayout(f, [5 1], RowSpacing=8, Padding=[12 12 12 12], ...

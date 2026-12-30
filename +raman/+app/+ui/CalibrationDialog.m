@@ -57,6 +57,7 @@ classdef CalibrationDialog < handle
             th = raman.app.ui.Theme.colors();
             obj.Fig = uifigure(Name="Fit the wavenumber standard", ...
                 Position=RamanApp.fitToScreen([1000 660]), Color=th.Workspace);
+            raman.app.ui.Theme.claim(obj.Fig);
             obj.Fig.CloseRequestFcn = @(~,~) obj.close();
             % Cards, as everywhere else: the settings and the result on the
             % left, the line and its residual on the right; what to do with
@@ -552,6 +553,7 @@ classdef CalibrationDialog < handle
             %EXPORTFIGURE  The fit as a file, drawn in an ordinary figure.
             R = obj.fitResult();
             f = figure(Color="w", Visible="off", Position=[100 100 900 620]);
+            raman.app.ui.Theme.claim(f, "light");
             closer = onCleanup(@() close(f));
             if ~isempty(R)
                 tl = tiledlayout(f, 4, 1, TileSpacing="tight", Padding="compact");

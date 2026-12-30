@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/RamanSuite/RamanSuite-Matlab/actions/workflows/ci.yml/badge.svg)](https://github.com/RamanSuite/RamanSuite-Matlab/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/v/release/RamanSuite/RamanSuite-Matlab)](https://github.com/RamanSuite/RamanSuite-Matlab/releases)
-![MATLAB](https://img.shields.io/badge/MATLAB-R2024b-orange)
+![MATLAB](https://img.shields.io/badge/MATLAB-R2024b%20%7C%20R2025b-orange)
 
 RamanSuite analyses Raman spectra from raw counts to physics. It loads a
 folder of spectra (a parameter dependent series),
@@ -12,14 +12,19 @@ Balkanski, Landau and your own models), and exports publication figures with
 the numbers behind them. Everything can be done in the app window or from the
 command line, with the same code underneath.
 
-Version **0.1.0** (see [docs/CHANGELOG.md](docs/CHANGELOG.md)). The main RamanSuite program is
+Version **0.1.1** (see [docs/CHANGELOG.md](docs/CHANGELOG.md)). The main RamanSuite program is
 [RamanSuite-Python](https://github.com/RamanSuite/RamanSuite-Python) (Windows, macOS, Linux);
 this add-on is for MATLAB users. Website: [ramansuite.github.io](https://ramansuite.github.io)
 
 ## Requirements
 
-**MATLAB R2024b.** RamanSuite is developed and tested on R2024b; older
-releases are not tested.
+**MATLAB R2024b or later.** RamanSuite is tested on R2024b and R2025b; older
+releases are not tested. Each release has an installer for each:
+
+| Your MATLAB | Installer |
+|---|---|
+| R2025b and later | `RamanSuite-R2025b.mlappinstall` |
+| R2024b, R2025a | `RamanSuite-R2024b.mlappinstall` |
 
 No toolbox is required. Each one below is used when present, and a fallback
 takes over when it is not:
@@ -36,12 +41,12 @@ takes over when it is not:
 
 ## Install
 
-**As an app.** Download `RamanSuite.mlappinstall` from the
+**As an app.** Download the installer for your MATLAB (see above) from the
 [Releases](https://github.com/RamanSuite/RamanSuite-Matlab/releases) page and double-click it, or in MATLAB use **Add-Ons > Install from
 File**. RamanSuite then appears in the **Apps** tab.
 
 ```matlab
->> matlab.apputil.install('RamanSuite.mlappinstall')
+>> matlab.apputil.install('RamanSuite-R2025b.mlappinstall')
 ```
 
 **From the source folder.**
@@ -51,7 +56,7 @@ File**. RamanSuite then appears in the **Apps** tab.
 >> RamanSuite        % puts the code on the path and opens the window
 ```
 
-To build the installer yourself, run `tools/buildApp`. To build a standalone
+To build the installer yourself, run `tools/buildApp` in the MATLAB you want it for. To build a standalone
 executable (needs MATLAB Compiler; the target machine needs only the free MATLAB
 Runtime R2024b), run `tools/buildStandalone`.
 

@@ -56,7 +56,7 @@ end
 end
 
 function v = appVersion()
-v = "0.1.0";
+v = "0.1.1";
 try
     c = jsondecode(fileread(fullfile(fileparts(fileparts(fileparts( ...
         mfilename("fullpath")))), "resources", "version.json")));

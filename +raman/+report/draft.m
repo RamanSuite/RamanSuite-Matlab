@@ -261,6 +261,7 @@ end
 
 function f = drawFig(spec, file, sizeCm)
 fig = figure(Visible="off", Color="w", Units="centimeters", Position=[2 2 sizeCm]);
+raman.app.ui.Theme.claim(fig, "light");
 c = onCleanup(@() close(fig));
 raman.figures.studio(spec, fig);
 exportgraphics(fig, file, Resolution=300, BackgroundColor="white");

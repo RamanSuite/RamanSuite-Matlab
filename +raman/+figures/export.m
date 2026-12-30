@@ -83,6 +83,7 @@ for fmt = opts.Formats
             % is drawn goes into the file.
             clean = figure(Visible="off", Color=fig.Color, Units=fig.Units, ...
                 Position=fig.Position);
+            raman.app.ui.Theme.claim(clean, "light");
             cleanup = onCleanup(@() delete(clean));
             copyobj(fig.Children, clean);
             savefig(clean, char(out));

@@ -1,9 +1,14 @@
 # A release, from a tag: git tag v0.1.0 && git push origin v0.1.0
-#   1. runs the tests (ci.yml);
+#   1. runs the tests (ci.yml), in R2024b and in R2025b;
 #   2. checks that the tag is the version RamanApp.m states;
-#   3. builds RamanSuite.mlappinstall with tools/buildApp (which also refuses
-#      to build if Contents.m or docs/CHANGELOG.md disagree on the version);
-#   4. publishes a GitHub release with the .mlappinstall attached and the
+#   3. builds the app installer twice with tools/buildApp (which also refuses
+#      to build if Contents.m or docs/CHANGELOG.md disagree on the version):
+#        RamanSuite-R2024b.mlappinstall  built in R2024b, for R2024b and R2025a
+#        RamanSuite-R2025b.mlappinstall  built in R2025b, for R2025b and later
+#      An installer asks for at least the MATLAB that built it, so each
+#      installs only where it belongs. Both are the same app: installing one
+#      replaces the other.
+#   4. publishes a GitHub release with both installers attached and the
 #      version's docs/CHANGELOG.md section as its notes.
 #
 #   Like ci.yml, runs only while the repository is public; in a private one
@@ -20,9 +25,12 @@ jobs:
     secrets: inherit
 
   build:
-    name: Build the app installer
+    name: Build the app installer (${{ matrix.release }})
     needs: test
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        release: [R2024b, R2025b]
     env:
       MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
     outputs:
@@ -43,11 +51,14 @@ jobs:
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - uses: matlab-actions/setup-matlab@v2
         with:
-          release: R2024b
-      - name: Build RamanSuite.mlappinstall
+          release: ${{ matrix.release }}
+      - name: Build the installer
         uses: matlab-actions/run-command@v2
         with:
           command: addpath tools, buildApp(OutputDir=fullfile(pwd, "dist"))
+      - name: Name it after its MATLAB
+        shell: bash
+        run: mv dist/RamanSuite.mlappinstall "dist/RamanSuite-${{ matrix.release }}.mlappinstall"
       - name: Release notes from docs/CHANGELOG.md
         shell: bash
         run: |
@@ -58,12 +69,13 @@ jobs:
             on { print }
           ' docs/CHANGELOG.md > dist/notes.md
           test -s dist/notes.md || echo "RamanSuite for MATLAB $v" > dist/notes.md
+          printf '\n### Which file\n\n* **RamanSuite-R2025b.mlappinstall**: MATLAB R2025b and later.\n* **RamanSuite-R2024b.mlappinstall**: MATLAB R2024b and R2025a.\n' >> dist/notes.md
           cat dist/notes.md
       - uses: actions/upload-artifact@v4
         with:
-          name: RamanSuite-${{ github.ref_name }}
+          name: RamanSuite-${{ github.ref_name }}-${{ matrix.release }}
           path: |
-            dist/RamanSuite.mlappinstall
+            dist/RamanSuite-${{ matrix.release }}.mlappinstall
             dist/notes.md
 
   publish:
@@ -75,10 +87,16 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: RamanSuite-${{ github.ref_name }}
+          name: RamanSuite-${{ github.ref_name }}-R2024b
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: RamanSuite-${{ github.ref_name }}-R2025b
           path: dist
       - uses: softprops/action-gh-release@v2
         with:
           name: RamanSuite for MATLAB ${{ needs.build.outputs.version }}
           body_path: dist/notes.md
-          files: dist/RamanSuite.mlappinstall
+          files: |
+            dist/RamanSuite-R2025b.mlappinstall
+            dist/RamanSuite-R2024b.mlappinstall

@@ -62,6 +62,7 @@ end
 ax = opts.Axes;
 if isempty(ax)
     f = figure(Color="w", Units="inches", Position=[1 1 4.8 3.8]);
+    raman.app.ui.Theme.claim(f, "light");
     ax = axes(f); %#ok<LAXES>
 end
 cla(ax);

@@ -274,6 +274,7 @@ classdef Result
             rax = opts.ResidualAxes;
             if isempty(ax)
                 f = figure(Color="w");
+                raman.app.ui.Theme.claim(f, "light");
                 if isempty(rax)
                     tl = tiledlayout(f, 4, 1, TileSpacing="tight", Padding="compact");
                     ax  = nexttile(tl, 1, [3 1]);

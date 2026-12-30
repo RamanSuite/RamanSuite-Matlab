@@ -37,7 +37,7 @@ function out = studio(spec, parent)
 %
 %   See also raman.app.FiguresStage, raman.figures.export
 
-if nargin < 2 || isempty(parent), parent = figure(Color="w"); end
+if nargin < 2 || isempty(parent), parent = figure(Color="w"); raman.app.ui.Theme.claim(parent, "light"); end
 st = withDefaults(spec);
 st = withLabels(st);
 s = st.style; L = st.labels;

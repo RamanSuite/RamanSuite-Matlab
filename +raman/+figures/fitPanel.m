@@ -47,6 +47,7 @@ else
     fig = opts.Figure;
     if isempty(fig) || ~isgraphics(fig)
         fig = figure(Color="w", Units="inches", Position=[1 1 5.4 4.4]);
+        raman.app.ui.Theme.claim(fig, "light");
     else
         clf(fig);
     end

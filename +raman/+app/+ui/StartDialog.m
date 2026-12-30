@@ -90,6 +90,7 @@ classdef StartDialog < handle
             style = "modal"; if standalone, style = "normal"; end
             f = uifigure(Name="RamanSuite", Position=pos, Resize="off", Visible="off", ...
                 WindowStyle=style, Color=raman.app.ui.Theme.colors().Workspace);
+            raman.app.ui.Theme.claim(f);
             if standalone, movegui(f, "center"); end
             ic = fullfile(fileparts(which("RamanApp")), "resources", "RamanSuite_48.png");
             if isfile(ic), f.Icon = ic; end

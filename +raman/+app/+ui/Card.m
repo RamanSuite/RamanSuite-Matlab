@@ -231,6 +231,7 @@ classdef Card < handle
             % grid inside sizes itself either way).
             w = uifigure(Name=obj.Title, Position=pos, AutoResizeChildren="off", ...
                 Color=raman.app.ui.Theme.colors().Card);
+            raman.app.ui.Theme.claim(w);
             if ~isempty(obj.App) && ismethod(obj.App, "own"), obj.App.own(w); end
             g = uigridlayout(w, [1 1], Padding=[6 6 6 6]);
             obj.Body.Parent = g;

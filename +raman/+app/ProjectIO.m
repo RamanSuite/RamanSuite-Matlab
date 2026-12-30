@@ -976,6 +976,7 @@ classdef ProjectIO < handle
             if isempty(obj.App.Project), return, end
             T = obj.App.Project.archives();
             f = uifigure(Name="Archive", Position=[240 240 720 360]);
+            raman.app.ui.Theme.claim(f);
             g = uigridlayout(f, [2 1]);
             g.RowHeight = {'fit', '1x'};
             if height(T) == 0

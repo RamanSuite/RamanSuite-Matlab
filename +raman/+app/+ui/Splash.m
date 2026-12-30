@@ -46,6 +46,7 @@ classdef Splash < handle
             obj.Fig = uifigure(Name="RamanSuite", ...
                 Position=obj.centred(), Color=obj.Paper, ...
                 Resize="off", WindowStyle="modal");
+            raman.app.ui.Theme.claim(obj.Fig);
             % A card, not a window: clicking the close box does nothing, and
             % it goes when the application is ready.
             obj.Fig.CloseRequestFcn = @(~,~) [];

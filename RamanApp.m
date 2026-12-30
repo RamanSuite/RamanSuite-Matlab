@@ -249,7 +249,7 @@ classdef RamanApp < handle
     end
 
     properties (Constant)
-        Version = "0.1.0"
+        Version = "0.1.1"
     end
 
     properties (Dependent, Hidden)
@@ -554,6 +554,7 @@ classdef RamanApp < handle
                 Position=RamanApp.fitToScreen([1360 830]), ...
                 Color=[0.96 0.96 0.97], ...
                 Visible=matlab.lang.OnOffSwitchState(~app.Booting));
+            raman.app.ui.Theme.claim(app.Fig);
             app.Fig.CloseRequestFcn = @(~,~) delete(app);
             raman.figures.draggable(app.Fig);   % every label and legend can be moved
             ic = fullfile(fileparts(mfilename("fullpath")), "resources", "RamanSuite_48.png");

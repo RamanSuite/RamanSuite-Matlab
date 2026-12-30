@@ -144,6 +144,30 @@ classdef Theme
             tf = raman.app.ui.Theme.resolved() == "dark";
         end
 
+        function claim(f, m)
+            %CLAIM  Window F drawn in RamanSuite's theme, not MATLAB's.
+            %   From R2025a a window follows MATLAB's theme, and a MATLAB set
+            %   to follow a dark Windows turns it dark a moment after it
+            %   opens, under colours RamanSuite chose itself. Giving the
+            %   window its theme keeps it as RamanSuite draws it: light for
+            %   the Light and Sepia settings, dark for Dark. M "light": a
+            %   figure made to be saved, which is always light. Earlier
+            %   releases have no themes, and nothing is done.
+            if nargin < 2, m = ""; end
+            if ~isgraphics(f) || ~isprop(f, "Theme") || isMATLABReleaseOlderThan("R2025a"), return, end
+            if m == ""
+                m = "light";
+                if raman.app.ui.Theme.isDark(), m = "dark"; end
+            end
+            if isappdata(f, "RamanTheme") && getappdata(f, "RamanTheme") == m, return, end
+            try
+                f.Theme = m;
+                setappdata(f, "RamanTheme", m);
+            catch
+                % a window that refuses keeps MATLAB's theme
+            end
+        end
+
         function s = retint(s)
             %RETINT  An HTML part's CSS for the theme in use. The pages are
             %   written with the light design's colours; in the dark theme each
@@ -839,6 +863,7 @@ classdef Theme
             c = raman.app.ui.Theme.colors();
             fn = raman.app.ui.Theme.font();
             if isa(root, "matlab.ui.Figure")
+                raman.app.ui.Theme.claim(root);
                 root.Color = c.Workspace;
                 % The stylesheet, once the window is up and has settled,
                 % from a timer, so building a window never waits on its page.
@@ -863,6 +888,7 @@ classdef Theme
             %   code building it has returned. One call, in RamanApp.own,
             %   covers every dialog the application opens.
             if ~isgraphics(f), return, end
+            raman.app.ui.Theme.claim(f);
             f.Color = raman.app.ui.Theme.colors().Workspace;
             % How long a dialog takes to build is not known in advance, so it
             % is watched: once its contents stop changing between two looks,
