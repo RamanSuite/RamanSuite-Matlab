@@ -201,7 +201,7 @@ classdef TableTools < handle
             %POPOUT  The table, large and read-only, in a window of its own.
             t = obj.Table;
             name = obj.Title; if strlength(name) == 0, name = "Table"; end
-            f = uifigure(Name=name, Position=RamanApp.fitToScreen([1000 640]));
+            f = raman.app.ui.window(Name=name, Position=RamanApp.fitToScreen([1000 640]));
             raman.app.ui.Theme.claim(f);
             movegui(f, "center");
             if ~isempty(obj.App) && ismethod(obj.App, "own"), obj.App.own(f); end

@@ -22,7 +22,7 @@
 ## Releases
 
 * Tests run on every push and pull request (while the repository is public).
-* Push a tag (`v0.1.1`) to build `RamanSuite.mlappinstall` and publish a release.
+* Push a tag (`v0.1.0`) to build both installers (`RamanSuite-R2024b.mlappinstall`, `RamanSuite-R2025b.mlappinstall`) and publish a release.
 
 ## Help pages
 

@@ -37,7 +37,7 @@ classdef PerformanceDialog < handle
 
         function build(obj)
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Hardware & speed", ...
+            f = obj.App.own(raman.app.ui.window(Name="Hardware & speed", ...
                 Position=RamanApp.fitToScreen([660 860])));
             movegui(f, "center");
             obj.Fig = f;

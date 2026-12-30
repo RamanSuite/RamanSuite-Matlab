@@ -469,7 +469,7 @@ classdef ReportStage < raman.app.Stage
             %PICKFIGURE  Choose from the figures saved in this project, with
             %   a preview and the caption saved with each, or browse.
             T = raman.figures.saved(obj.figuresRoot());
-            f = obj.App.own(uifigure(Name="Figures in this project", ...
+            f = obj.App.own(raman.app.ui.window(Name="Figures in this project", ...
                 Position=[260 160 860 520]));
             g = uigridlayout(f, [3 2], ColumnWidth={320, '1x'}, RowHeight={'fit', '1x', 32});
             where = "No project open: browse for an image.";

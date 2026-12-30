@@ -34,7 +34,7 @@ classdef CleanWindow < handle
         function obj = CleanWindow(clean, mode)
             obj.Clean = clean;
             app = clean.App;
-            obj.Fig = app.own(uifigure(Name="Data cleaning", Position=[140 120 1120 640]));
+            obj.Fig = app.own(raman.app.ui.window(Name="Data cleaning", Position=[140 120 1120 640]));
             g = uigridlayout(obj.Fig, [1 2], ColumnWidth={320, '1x'});
             left = uigridlayout(g, [6 1], RowSpacing=8, Padding=[4 4 4 4]);
             left.RowHeight = {24, 26, 22, '1x', 230, 30};

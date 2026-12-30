@@ -35,7 +35,7 @@ however narrow, rises and falls over several points. Spikes are found in the
 first differences $\Delta y_i$ with the modified z-score (Whitaker and Hayes
 2018):
 
-$$ z_i = 0.6745\,\frac{\Delta y_i - \operatorname{median}(\Delta y)}{\operatorname{MAD}(\Delta y)} $$
+$$ z_i = 0.6745\,\frac{\Delta y_i - \mathrm{median}(\Delta y)}{\mathrm{MAD}(\Delta y)} $$
 
 A spike is a step up with $z > $ `Threshold` (default 5) followed within
 `Width` points by a step down with $z < -$`Threshold` that returns below half
@@ -116,26 +116,26 @@ centre, $w$ the FWHM and $A$ the height unless stated.
 | Name | $f(x)$ | Parameters | Source |
 |---|---|---|---|
 | `lorentzian` | $\dfrac{A}{1 + 4\left(\frac{x-x_c}{w}\right)^2}$ | $x_c, A, w$ | damped oscillator near resonance; the default phonon line |
-| `gaussian` | $A\exp\!\left[-4\ln 2\left(\frac{x-x_c}{w}\right)^2\right]$ | $x_c, A, w$ | resolution-limited line |
-| `voigt` | $\dfrac{A}{\sigma\sqrt{2\pi}}\operatorname{Re}\,w(z)$, $z = \dfrac{x - x_c + i\gamma}{\sigma\sqrt2}$, $\sigma = \dfrac{w_G}{2\sqrt{2\ln2}}$, $\gamma = \dfrac{w_L}{2}$ | $x_c$, area $A$, $w_G$, $w_L$ | Lorentzian convolved with the Gaussian instrument function; $w(z)$ the Faddeeva function (Abrarov and Quine 2011), accuracy ~10⁻¹³ |
-| `pseudoVoigt` | $A\left[\eta\,L(x) + (1-\eta)\,G(x)\right]$, same $w$ | $x_c, A, w, \eta$ | linear Lorentzian/Gaussian blend |
-| `fano` | $A\,\dfrac{(q + \epsilon)^2}{q^2(1 + \epsilon^2)}$, $\epsilon = \dfrac{2(x-x_c)}{w}$ | $x_c, A, w, q$ | discrete phonon interfering with a continuum (Fano 1961); $|q| \to \infty$ gives a Lorentzian of height $A$ |
-| `breitWigner` | $A\,\dfrac{\left(1 + \frac{x-x_c}{qw/2}\right)^2}{1 + \left(\frac{x-x_c}{w/2}\right)^2}$ | $x_c, A, w, q$ | Breit-Wigner-Fano in the convention of carbon Raman |
-| `dho` | $\dfrac{A\,\Gamma\,\omega_0^2\,x}{(x^2-\omega_0^2)^2 + \Gamma^2x^2}$ | $\omega_0, A, \Gamma$ | damped harmonic oscillator; correct for overdamped modes where a Lorentzian fails |
+| `gaussian` | $A\exp\left[-4\ln 2\left(\frac{x-x_c}{w}\right)^2\right]$ | $x_c, A, w$ | resolution-limited line |
+| `voigt` | $\dfrac{A}{\sigma\sqrt{2\pi}}\mathrm{Re}~w(z)$, $z = \dfrac{x - x_c + i\gamma}{\sigma\sqrt2}$, $\sigma = \dfrac{w_G}{2\sqrt{2\ln2}}$, $\gamma = \dfrac{w_L}{2}$ | $x_c$, area $A$, $w_G$, $w_L$ | Lorentzian convolved with the Gaussian instrument function; $w(z)$ the Faddeeva function (Abrarov and Quine 2011), accuracy ~10⁻¹³ |
+| `pseudoVoigt` | $A\left[\eta L(x) + (1-\eta) G(x)\right]$, same $w$ | $x_c, A, w, \eta$ | linear Lorentzian/Gaussian blend |
+| `fano` | $A \dfrac{(q + \epsilon)^2}{q^2(1 + \epsilon^2)}$, $\epsilon = \dfrac{2(x-x_c)}{w}$ | $x_c, A, w, q$ | discrete phonon interfering with a continuum (Fano 1961); $|q| \to \infty$ gives a Lorentzian of height $A$ |
+| `breitWigner` | $A \dfrac{\left(1 + \frac{x-x_c}{qw/2}\right)^2}{1 + \left(\frac{x-x_c}{w/2}\right)^2}$ | $x_c, A, w, q$ | Breit-Wigner-Fano in the convention of carbon Raman |
+| `dho` | $\dfrac{A \Gamma \omega_0^2 x}{(x^2-\omega_0^2)^2 + \Gamma^2x^2}$ | $\omega_0, A, \Gamma$ | damped harmonic oscillator; correct for overdamped modes where a Lorentzian fails |
 
 ### 3.2 Backgrounds and continua
 
 | Name | $f(x)$ | Use |
 |---|---|---|
 | `constant`, `linear`, `quadratic`, `cubic` | polynomial | instrumental baseline |
-| `qepDrude` | $\dfrac{A\,\Gamma\,x}{x^2 + \Gamma^2}$ | quasi-elastic / Drude relaxational scattering |
-| `mfl` | $A\,\dfrac{x}{x^2 + \omega_c^2}\tanh\dfrac{x}{\omega_c}$ | marginal-Fermi-liquid electronic continuum |
-| `boseTail` | $\dfrac{A\,x}{1 - e^{-x/\theta}}$ | Bose-weighted continuum |
-| `expTail` | $A\,e^{-x/\tau} + c$ | stray light near the notch |
-| `powerLaw` | $A\,(x + x_0)^{-\alpha} + c$ | power-law decay |
-| `constPower` | $c + A\,x^\alpha$ | free-exponent power law |
+| `qepDrude` | $\dfrac{A \Gamma x}{x^2 + \Gamma^2}$ | quasi-elastic / Drude relaxational scattering |
+| `mfl` | $A \dfrac{x}{x^2 + \omega_c^2}\tanh\dfrac{x}{\omega_c}$ | marginal-Fermi-liquid electronic continuum |
+| `boseTail` | $\dfrac{A x}{1 - e^{-x/\theta}}$ | Bose-weighted continuum |
+| `expTail` | $A e^{-x/\tau} + c$ | stray light near the notch |
+| `powerLaw` | $A (x + x_0)^{-\alpha} + c$ | power-law decay |
+| `constPower` | $c + A x^\alpha$ | free-exponent power law |
 | `logisticPlateau`, `sigmoidEdge` | logistic rise/fall | a band-limited continuum, a step |
-| `stretchedExp` | $A\,e^{-(x/\tau)^\beta}$ | Kohlrausch relaxation |
+| `stretchedExp` | $A e^{-(x/\tau)^\beta}$ | Kohlrausch relaxation |
 | `gaussianHump`, `sloppyGauss` | broad Gaussian | a featureless band |
 
 Users add components as a typed formula (`raman.model.fromExpression`; every
@@ -259,8 +259,8 @@ flags. With $u_3 = hc\omega_0/(2k_BT)$ and $u_4 = hc\omega_0/(3k_BT)$:
 | `klemensWidth` | $\Gamma(T) = \Gamma_0 + A\left[1 + \dfrac{2}{e^{u_3}-1}\right]$ | Klemens 1966 |
 | `balkanskiShift` | $\omega_0 - C\left[1 + \frac{2}{e^{u_3}-1}\right] - D\left[1 + \frac{3}{e^{u_4}-1} + \frac{3}{(e^{u_4}-1)^2}\right]$ | three- and four-phonon decay (Balkanski et al. 1983) |
 | `balkanskiWidth` | $\Gamma_0 + A[\ldots]_3 + B[\ldots]_4$ | Balkanski et al. 1983 |
-| `landauOP` | $I(T) = A\,(T_c - T)^{2\beta}\,\Theta(T_c - T) + C$ | a quantity $\propto M^2$ |
-| `powerLawOP` | $M(T) = M_0\,(1 - T/T_c)^{\beta}\,\Theta(T_c - T) + C$ | a quantity $\propto M$ |
+| `landauOP` | $I(T) = A (T_c - T)^{2\beta} \Theta(T_c - T) + C$ | a quantity $\propto M^2$ |
+| `powerLawOP` | $M(T) = M_0 (1 - T/T_c)^{\beta} \Theta(T_c - T) + C$ | a quantity $\propto M$ |
 | `linearT`, `constantT`, `expDecayT`, `powerLawT` | simple trends | |
 
 $\omega_0$ cannot be separated from $A$ using linewidths alone, so the width

@@ -215,7 +215,7 @@ classdef Habits < handle
         function show(obj)
             %SHOW  What it has learned, and the two things to do about it.
             T = obj.report();
-            f = obj.App.own(uifigure(Name="What RamanSuite has learned", ...
+            f = obj.App.own(raman.app.ui.window(Name="What RamanSuite has learned", ...
                 Position=[280 240 640 460]));
             g = uigridlayout(f, [4 1]);
             g.RowHeight = {'fit', '1x', 26, 34};

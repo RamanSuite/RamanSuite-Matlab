@@ -1396,7 +1396,7 @@ classdef FitStage < raman.app.Stage
             %   background window alike.
             span = max(x) - min(x);
 
-            f = obj.App.own(uifigure(Name="Sloppy Gaussian background", ...
+            f = obj.App.own(raman.app.ui.window(Name="Sloppy Gaussian background", ...
                 Position=RamanApp.fitToScreen([440 330]), WindowStyle="modal"));
             movegui(f, "center");
             g = uigridlayout(f, [3 1], RowSpacing=10, Padding=[14 12 14 12]);
@@ -1529,7 +1529,7 @@ classdef FitStage < raman.app.Stage
             np = max(size(C.paramTable.Data, 1), 3); nb = max(size(C.bgTable.Data, 1), 2);
             bgPx = round(28 + nb * 23.5 + 18);
             h = 8 + 28 + 4 + (28 + np * 23.5 + 16) + 4 + 26 + 4 + bgPx + 10;
-            f = obj.App.own(uifigure(Name="Fit parameters", ...
+            f = obj.App.own(raman.app.ui.window(Name="Fit parameters", ...
                 Position=RamanApp.fitToScreen([900 round(h)])));
             movegui(f, "center");
             f.CloseRequestFcn = @(~,~) obj.dockParams();
@@ -1985,7 +1985,7 @@ classdef FitStage < raman.app.Stage
             bgs = ["(none)"; L.Name(L.Kind ~= "peak")];
             a = obj.AutoOpts;
 
-            f = obj.App.own(uifigure(Name="Auto-model", ...
+            f = obj.App.own(raman.app.ui.window(Name="Auto-model", ...
                 Position=RamanApp.fitToScreen([480 600]), WindowStyle="normal"));
             movegui(f, "center");
             f.CloseRequestFcn = @(~,~) closeIt();
@@ -2783,7 +2783,7 @@ classdef FitStage < raman.app.Stage
             %ASKRESOLUTION  The first Voigt of a session, with no resolution
             %   known: ask for it once. ONDONE runs either way.
             obj.AskedResolution = true;
-            f = obj.App.own(uifigure(Name="Instrument resolution", ...
+            f = obj.App.own(raman.app.ui.window(Name="Instrument resolution", ...
                 Position=RamanApp.fitToScreen([420 210]), WindowStyle="modal"));
             movegui(f, "center");
             g = uigridlayout(f, [4 3], RowSpacing=8, Padding=[14 12 14 12]);
@@ -3256,7 +3256,7 @@ classdef FitStage < raman.app.Stage
                 ticked = ismember(rows, prev);
             end
 
-            f = obj.App.own(uifigure(Name="Custom batch order", ...
+            f = obj.App.own(raman.app.ui.window(Name="Custom batch order", ...
                 Position=RamanApp.fitToScreen([460 520]), WindowStyle="modal"));
             movegui(f, "center");
             g = uigridlayout(f, [4 1], RowSpacing=8, Padding=[12 10 12 10]);
@@ -3422,7 +3422,7 @@ classdef FitStage < raman.app.Stage
             R = obj.App.FitResult;
             if isempty(R), return, end
             T = obj.fitDetailsTable(R);
-            f = obj.App.own(uifigure(Name="Fit details · " + R.Name, ...
+            f = obj.App.own(raman.app.ui.window(Name="Fit details · " + R.Name, ...
                 Position=RamanApp.fitToScreen([460 400])));
             movegui(f, "center");
             g = uigridlayout(f, [2 1]);
@@ -3948,7 +3948,7 @@ classdef FitStage < raman.app.Stage
                 return
             end
             % A RamanSuite window (its icon on it), closed with the app.
-            f = obj.App.own(uifigure(Name="Fit · " + string(obj.App.FitResult.Name), ...
+            f = obj.App.own(raman.app.ui.window(Name="Fit · " + string(obj.App.FitResult.Name), ...
                 Position=RamanApp.fitToScreen([900 620]), Color="w"));
             movegui(f, "center");
             tl = tiledlayout(f, 4, 1, TileSpacing="tight", Padding="compact");
@@ -3974,7 +3974,7 @@ classdef FitStage < raman.app.Stage
                 kind (1,1) string = ""
             end
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Custom function builder", ...
+            f = obj.App.own(raman.app.ui.window(Name="Custom function builder", ...
                 Position=RamanApp.fitToScreen([1020 720]), Color=th.Workspace));
             movegui(f, "center");
             g = uigridlayout(f, [4 1], Padding=[12 10 12 12], RowSpacing=8, ...
@@ -4251,7 +4251,7 @@ classdef FitStage < raman.app.Stage
                 return
             end
             if ~register
-                fh = obj.App.own(uifigure(Color="w", Name="Component preview", ...
+                fh = obj.App.own(raman.app.ui.window(Color="w", Name="Component preview", ...
                     Position=RamanApp.fitToScreen([640 440])));
                 movegui(fh, "center");
                 x = linspace(1, 1000, 800)';
@@ -4287,7 +4287,7 @@ classdef FitStage < raman.app.Stage
                     uialert(obj.App.Fig, "Run a fit first.", "No results");
                     return
                 end
-                f = obj.App.own(uifigure(Name="Fit result", Position=[220 220 900 480]));
+                f = obj.App.own(raman.app.ui.window(Name="Fit result", Position=[220 220 900 480]));
                 g = uigridlayout(f, [2 1]);
                 g.RowHeight = {'1x', '1x'};
                 raman.app.ui.HtmlTable(g, Data=shownParams(obj.App.FitResult.paramTable()), ...
@@ -4298,7 +4298,7 @@ classdef FitStage < raman.app.Stage
             end
 
             F = obj.App.Fits;
-            f = obj.App.own(uifigure(Name="Fit results · " + F.Name, ...
+            f = obj.App.own(raman.app.ui.window(Name="Fit results · " + F.Name, ...
                 Position=[180 160 1060 620]));
             g = uigridlayout(f, [2 1]);
             g.RowHeight = {'1x', 34};

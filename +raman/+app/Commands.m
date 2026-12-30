@@ -338,7 +338,7 @@ classdef Commands < handle
             %SHOWPREFERENCESOLD  The earlier two-setting window (kept for reference).
             app = obj.App;
             c = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Preferences", Position=[300 300 480 196], Resize="off"));
+            f = obj.App.own(raman.app.ui.window(Name="Preferences", Position=[300 300 480 196], Resize="off"));
             g = uigridlayout(f, [2 1], Padding=[14 14 14 14], RowSpacing=12);
             g.RowHeight = {112, 32};
 
@@ -428,7 +428,7 @@ classdef Commands < handle
                     "resources", "credits.json")));
             catch
             end
-            f = app.own(uifigure(Name="About RamanSuite", Resize="off", ...
+            f = app.own(raman.app.ui.window(Name="About RamanSuite", Resize="off", ...
                 Position=RamanApp.fitToScreen([430 345]), WindowStyle="modal"));
             movegui(f, "center");
             % One white page, so the logos (white backgrounds) sit in it
@@ -499,7 +499,7 @@ classdef Commands < handle
                 UniformOutput=false));
             T = table(keys(:), what(:), VariableNames=["Shortcut" "Command"]);
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Keyboard shortcuts", ...
+            f = obj.App.own(raman.app.ui.window(Name="Keyboard shortcuts", ...
                 Position=RamanApp.fitToScreen([420 round(26.5 * height(T) + 88)])));
             movegui(f, "center");
             g = uigridlayout(f, [2 1], Padding=[10 10 10 10], RowSpacing=8, BackgroundColor=th.Workspace);

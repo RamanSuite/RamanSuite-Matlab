@@ -722,7 +722,7 @@ classdef CorrectStage < raman.app.Stage
             if ~isempty(D) && isfield(D, "Fig") && isgraphics(D.Fig)
                 figure(D.Fig); obj.refreshFilterFit(); return
             end
-            f = obj.App.own(uifigure(Name="Filter correction", ...
+            f = obj.App.own(raman.app.ui.window(Name="Filter correction", ...
                 Position=RamanApp.fitToScreen([1000 860])));
             movegui(f, "center");
             g = uigridlayout(f, [6 1], RowSpacing=4, Padding=[12 10 12 10]);
@@ -1101,7 +1101,7 @@ classdef CorrectStage < raman.app.Stage
             if ~isempty(D) && isfield(D, "Fig") && isgraphics(D.Fig)
                 figure(D.Fig); obj.refreshDarkFit(); return
             end
-            f = obj.App.own(uifigure(Name="Dark: polynomial fit", ...
+            f = obj.App.own(raman.app.ui.window(Name="Dark: polynomial fit", ...
                 Position=RamanApp.fitToScreen([760 560])));
             movegui(f, "center");
             g = uigridlayout(f, [3 1], RowSpacing=6, Padding=[12 10 12 10]);
@@ -2081,7 +2081,7 @@ classdef CorrectStage < raman.app.Stage
                     'chips', raman.app.ui.Timeline.chips(p), 'detail', "", ...
                     'folder', folder, 'short', short, 'kind', "step"); %#ok<AGROW>
             end
-            f = obj.App.own(uifigure(Name="Provenance", ...
+            f = obj.App.own(raman.app.ui.window(Name="Provenance", ...
                 Position=RamanApp.fitToScreen([820 560])));
             movegui(f, "center");
             g = uigridlayout(f, [3 1], Padding=[0 0 0 0], RowSpacing=0);

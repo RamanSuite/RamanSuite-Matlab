@@ -69,7 +69,7 @@ classdef Links
             %   R2024b and in R2025b ("RamanSuite-R2024b.mlappinstall",
             %   "RamanSuite-R2025b.mlappinstall"); R2025b and later take the
             %   second, earlier releases the first. A release with a single
-            %   .mlappinstall (0.1.0) gives that one. OLDER2025B: whether
+            %   .mlappinstall (an older build) gives that one. OLDER2025B: whether
             %   this MATLAB is older than R2025b (asked of MATLAB if not given).
             if nargin < 2, older2025b = isMATLABReleaseOlderThan("R2025b"); end
             names = string(names);

@@ -1092,7 +1092,7 @@ classdef PhysicsStage < raman.app.Stage
                     "stage 3 (Final save).", "No variables"); return
             end
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Variables", Position=RamanApp.fitToScreen([780 560])));
+            f = obj.App.own(raman.app.ui.window(Name="Variables", Position=RamanApp.fitToScreen([780 560])));
             movegui(f, "center");
             g = uigridlayout(f, [2 1], Padding=[10 10 10 10], RowSpacing=8, ...
                 BackgroundColor=th.Workspace);
@@ -1138,7 +1138,7 @@ classdef PhysicsStage < raman.app.Stage
 
         function viewAnalysisTable(obj)
             T = obj.analysisTable();
-            f = obj.App.own(uifigure(Name="Data: " + ...
+            f = obj.App.own(raman.app.ui.window(Name="Data: " + ...
                 obj.DATASET_LABELS(obj.DATASETS == string(obj.App.Ctrl.anSet.Value)), ...
                 Position=RamanApp.fitToScreen([900 520])));
             g = uigridlayout(f, [1 1]);
@@ -1514,7 +1514,7 @@ classdef PhysicsStage < raman.app.Stage
                 uialert(obj.App.Fig, "Run a fit first.", "No fit"); return
             end
             C = obj.App.Physics.correlation();
-            f = obj.App.own(uifigure(Name="Parameter correlations", Position=[260 260 560 300]));
+            f = obj.App.own(raman.app.ui.window(Name="Parameter correlations", Position=[260 260 560 300]));
             g = uigridlayout(f, [2 1]);
             g.RowHeight = {'fit', '1x'};
             l = uilabel(g, Text="Above about 0.95, two parameters are close to one " + ...

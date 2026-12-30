@@ -319,7 +319,7 @@ classdef DataStage < raman.app.Stage
                 % Raman spectrum is most often featureless. Edit it freely.
                 lo = span(1); hi = lo + 0.1*diff(span);
             end
-            f = obj.App.own(uifigure(Name="Background range", ...
+            f = obj.App.own(raman.app.ui.window(Name="Background range", ...
                 Position=RamanApp.fitToScreen([420 200]), WindowStyle="modal"));
             movegui(f, "center");
             gg = uigridlayout(f, [4 5]);
@@ -823,7 +823,7 @@ classdef DataStage < raman.app.Stage
             T.Report(need) = "needed for the report";
             % The ones the report needs first.
             T = [T(need, :); T(~need, :)];
-            f = obj.App.own(uifigure(Name="Measurement conditions", Position=[260 160 640 600]));
+            f = obj.App.own(raman.app.ui.window(Name="Measurement conditions", Position=[260 160 640 600]));
             g = uigridlayout(f, [3 1]);
             g.RowHeight = {'fit', '1x', 34};
             % Only a required fill says anything: what is missing.
@@ -1162,7 +1162,7 @@ classdef DataStage < raman.app.Stage
             %   a rescan.
             th = raman.app.ui.Theme.colors();
             muted = [0.38 0.41 0.48]; head = [0.20 0.28 0.42];
-            f = obj.App.own(uifigure(Name="Metadata rules", ...
+            f = obj.App.own(raman.app.ui.window(Name="Metadata rules", ...
                 Position=RamanApp.fitToScreen([1080 760]), Color=th.Workspace));
             movegui(f, "center");
             % Three cards (add a variable, the rules, what they read) and

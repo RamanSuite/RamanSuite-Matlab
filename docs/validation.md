@@ -9,7 +9,7 @@ written beside each script.
 
 | | |
 |---|---|
-| RamanSuite version | 0.1.1 (`RamanApp.Version`) |
+| RamanSuite version | 0.1.0 (`RamanApp.Version`) |
 | MATLAB release | R2024b |
 | Toolboxes present | all optional ones `startup` checks: Optimization, Curve Fitting, Statistics and Machine Learning, Parallel Computing, Signal Processing |
 | Solver | `lsqnonlin` (trust-region-reflective, analytic Jacobians) |

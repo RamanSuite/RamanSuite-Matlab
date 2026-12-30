@@ -229,7 +229,7 @@ classdef Card < handle
             pos = [xy wh];
             % AutoResizeChildren off, so the window's SizeChangedFcn runs (the
             % grid inside sizes itself either way).
-            w = uifigure(Name=obj.Title, Position=pos, AutoResizeChildren="off", ...
+            w = raman.app.ui.window(Name=obj.Title, Position=pos, AutoResizeChildren="off", ...
                 Color=raman.app.ui.Theme.colors().Card);
             raman.app.ui.Theme.claim(w);
             if ~isempty(obj.App) && ismethod(obj.App, "own"), obj.App.own(w); end

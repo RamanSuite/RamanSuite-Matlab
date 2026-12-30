@@ -65,7 +65,7 @@ classdef BackgroundWindow < handle
 
         function build(obj)
             th = raman.app.ui.Theme.colors();
-            obj.Fig = obj.App.own(uifigure(Name="Background model", ...
+            obj.Fig = obj.App.own(raman.app.ui.window(Name="Background model", ...
                 Position=RamanApp.fitToScreen([1440 880]), Color=th.Workspace));
             % Centred by fitToScreen, clear of the taskbar (movegui centred
             % it on the whole screen, its bottom bar under the taskbar).

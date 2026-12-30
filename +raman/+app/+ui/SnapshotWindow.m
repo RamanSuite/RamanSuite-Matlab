@@ -37,7 +37,7 @@ classdef SnapshotWindow < handle
 
         function build(obj)
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Fit snapshots", ...
+            f = obj.App.own(raman.app.ui.window(Name="Fit snapshots", ...
                 Position=RamanApp.fitToScreen([1180 640])));
             movegui(f, "center"); obj.Fig = f;
             % The list on top, as tall as its snapshots; under it the plot

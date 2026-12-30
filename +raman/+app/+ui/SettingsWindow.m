@@ -41,7 +41,7 @@ classdef SettingsWindow < handle
     methods (Access = private)
         function build(obj)
             th = raman.app.ui.Theme.colors();
-            f = uifigure(Name="Settings", Position=RamanApp.fitToScreen([820 660]), ...
+            f = raman.app.ui.window(Name="Settings", Position=RamanApp.fitToScreen([820 660]), ...
                 Color=th.Workspace, Resize="on");
             raman.app.ui.Theme.claim(f);
             movegui(f, "center");

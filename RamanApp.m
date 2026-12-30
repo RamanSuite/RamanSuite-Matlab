@@ -249,7 +249,7 @@ classdef RamanApp < handle
     end
 
     properties (Constant)
-        Version = "0.1.1"
+        Version = "0.1.0"
     end
 
     properties (Dependent, Hidden)
@@ -469,7 +469,7 @@ classdef RamanApp < handle
             %OWN  Record a window the app opened, so DELETE can close it.
             %
             %   Returns its argument, so a creating call can be wrapped:
-            %       f = app.own(uifigure(Name="Preferences"));
+            %       f = app.own(raman.app.ui.window(Name="Preferences"));
             app.Owned = [app.Owned(isgraphics(app.Owned)), f];
             % Every window the app opens gets the same look, once built, and
             % movable labels and legends in its plots.
@@ -550,7 +550,7 @@ classdef RamanApp < handle
                 app
                 opts.Stages (1,:) string = string.empty(1,0)    % empty: all
             end
-            app.Fig = uifigure(Name="RamanSuite " + app.Version, ...
+            app.Fig = raman.app.ui.window(Name="RamanSuite " + app.Version, ...
                 Position=RamanApp.fitToScreen([1360 830]), ...
                 Color=[0.96 0.96 0.97], ...
                 Visible=matlab.lang.OnOffSwitchState(~app.Booting));
@@ -1283,7 +1283,7 @@ classdef RamanApp < handle
         function showEvents(app)
             %SHOWEVENTS  The whole session, newest first, with its folders.
             T = app.eventTable();
-            f = app.own(uifigure(Name="Session log", ...
+            f = app.own(raman.app.ui.window(Name="Session log", ...
                 Position=RamanApp.fitToScreen([900 620])));
             movegui(f, "center");
             g = uigridlayout(f, [3 1], Padding=[0 0 0 0], RowSpacing=0);

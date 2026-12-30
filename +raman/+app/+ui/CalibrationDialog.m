@@ -55,7 +55,7 @@ classdef CalibrationDialog < handle
             end
 
             th = raman.app.ui.Theme.colors();
-            obj.Fig = uifigure(Name="Fit the wavenumber standard", ...
+            obj.Fig = raman.app.ui.window(Name="Fit the wavenumber standard", ...
                 Position=RamanApp.fitToScreen([1000 660]), Color=th.Workspace);
             raman.app.ui.Theme.claim(obj.Fig);
             obj.Fig.CloseRequestFcn = @(~,~) obj.close();

@@ -812,7 +812,7 @@ classdef ProjectIO < handle
                 return
             end
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="Project structure", ...
+            f = obj.App.own(raman.app.ui.window(Name="Project structure", ...
                 Position=RamanApp.fitToScreen([980 640])));
             movegui(f, "center");
             g = uigridlayout(f, [2 2], Padding=[10 10 10 10], RowSpacing=8, ...
@@ -975,7 +975,7 @@ classdef ProjectIO < handle
         function showArchives(obj)
             if isempty(obj.App.Project), return, end
             T = obj.App.Project.archives();
-            f = uifigure(Name="Archive", Position=[240 240 720 360]);
+            f = raman.app.ui.window(Name="Archive", Position=[240 240 720 360]);
             raman.app.ui.Theme.claim(f);
             g = uigridlayout(f, [2 1]);
             g.RowHeight = {'fit', '1x'};

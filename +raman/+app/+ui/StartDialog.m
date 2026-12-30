@@ -88,7 +88,7 @@ classdef StartDialog < handle
                 pos(1:2) = round(p(1:2) + (p(3:4) - pos(3:4)) / 2);
             end
             style = "modal"; if standalone, style = "normal"; end
-            f = uifigure(Name="RamanSuite", Position=pos, Resize="off", Visible="off", ...
+            f = raman.app.ui.window(Name="RamanSuite", Position=pos, Resize="off", Visible="off", ...
                 WindowStyle=style, Color=raman.app.ui.Theme.colors().Workspace);
             raman.app.ui.Theme.claim(f);
             if standalone, movegui(f, "center"); end

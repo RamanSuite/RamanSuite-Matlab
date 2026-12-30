@@ -12,7 +12,7 @@ Balkanski, Landau and your own models), and exports publication figures with
 the numbers behind them. Everything can be done in the app window or from the
 command line, with the same code underneath.
 
-Version **0.1.1** (see [docs/CHANGELOG.md](docs/CHANGELOG.md)). The main RamanSuite program is
+Version **0.1.0** (see [docs/CHANGELOG.md](docs/CHANGELOG.md)). The main RamanSuite program is
 [RamanSuite-Python](https://github.com/RamanSuite/RamanSuite-Python) (Windows, macOS, Linux);
 this add-on is for MATLAB users. Website: [ramansuite.github.io](https://ramansuite.github.io)
 

@@ -43,7 +43,7 @@ classdef VariableDialog < handle
         function build(obj, want)
             muted = [0.38 0.41 0.48];
             th = raman.app.ui.Theme.colors();
-            f = obj.App.own(uifigure(Name="What was varied", ...
+            f = obj.App.own(raman.app.ui.window(Name="What was varied", ...
                 Position=RamanApp.fitToScreen([620 640]), WindowStyle="modal"));
             movegui(f, "center"); obj.Fig = f;
             g = uigridlayout(f, [4 1], RowSpacing=10, Padding=[14 12 14 12]);

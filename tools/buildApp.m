@@ -162,8 +162,11 @@ function files = makeIcons(folder)
 %   baseline they sit on.
 % The one icon of every RamanSuite build is drawn by makeIcon; this only
 % picks the sizes the Apps tab wants, drawing them first if they are missing.
+% Largest first: the packager names the files it is given appIcon_48,
+% appIcon_24, appIcon_16 in that order (given smallest first, the 16 px
+% image went out as the 48 px icon).
 if ~isfolder(folder), mkdir(folder); end
-sizes = [16 24 48];
+sizes = [48 24 16];
 files = string(arrayfun(@(n) fullfile(folder, sprintf("RamanSuite_%d.png", n)), sizes));
 if ~all(isfile(files)) || ~isfile(fullfile(folder, "RamanSuite_icon.png"))
     makeIcon(folder);
@@ -232,7 +235,7 @@ x(end+1) = param("platforms", "<item>win64</item>");
 x(end+1) = param("output", xmlEscape(outDir));
 x(end+1) = param("guid", guid());
 if ~isempty(icons)
-    x(end+1) = param("icon", xmlEscape(icons(end)));
+    x(end+1) = param("icon", xmlEscape(icons(1)));      % the largest
     x(end+1) = param("icons", strjoin( ...
         "<file>" + arrayfun(@xmlEscape, icons) + "</file>", ""));
     x(end+1) = "    <unset>";

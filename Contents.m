@@ -1,5 +1,5 @@
 % RamanSuite
-% Version 0.1.1 (R2024b) 30-Dec-2026
+% Version 0.1.0 (R2024b) 30-Dec-2026
 %
 % A general-purpose Raman spectroscopy analysis application for MATLAB. A
 % parameter dependent raman spctrum obtained from any instrument's file format can be fitted.

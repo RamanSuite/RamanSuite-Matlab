@@ -69,7 +69,7 @@ classdef HelpWindow < handle
         end
 
         function build(obj)
-            f = uifigure(Name="RamanSuite Help", Position=RamanApp.fitToScreen([1040 700]));
+            f = raman.app.ui.window(Name="RamanSuite Help", Position=RamanApp.fitToScreen([1040 700]));
             raman.app.ui.Theme.claim(f);
             if ~isempty(obj.App), obj.App.own(f); end
             movegui(f, "center");

@@ -1831,7 +1831,7 @@ classdef FiguresStage < raman.app.Stage
             %   K, text box K is edited instead. It does not block.
             if nargin < 2, k = 0; end
             editing = k >= 1 && k <= numel(obj.Notes);
-            f = obj.App.own(uifigure(Name="Text box", Position=RamanApp.fitToScreen([460 124]), ...
+            f = obj.App.own(raman.app.ui.window(Name="Text box", Position=RamanApp.fitToScreen([460 124]), ...
                 WindowStyle="modal"));
             movegui(f, "center");
             g = uigridlayout(f, [2 1], Padding=[12 12 12 10], RowSpacing=10);
@@ -1924,7 +1924,7 @@ classdef FiguresStage < raman.app.Stage
                 case "window"
                     ppi = get(groot, "ScreenPixelsPerInch");
                     wh = round([C.figW.Value C.figH.Value] / 2.54 * ppi);
-                    f = obj.App.own(uifigure(Color="w", Position=[60 60 wh], ...
+                    f = obj.App.own(raman.app.ui.window(Color="w", Position=[60 60 wh], ...
                         Name="RamanSuite figure"));
                 otherwise
                     f = obj.App.own(figure(Color="w", Units="centimeters", ...
