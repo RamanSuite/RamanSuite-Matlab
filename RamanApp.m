@@ -119,6 +119,8 @@ classdef RamanApp < handle
         Panels    = struct()    % one uipanel per stage
         Rail                    % raman.app.ui.HtmlList: the stage rail
         ProjTree                % raman.app.ui.ProjectTree, in the rail
+        RailFolded (1,1) logical = false   % the rail folded to its stage icons (Ctrl+B)
+        RailParts  = struct()   % the rail's grids and the parts folding hides
         HelpWin                 % raman.app.ui.HelpWindow, while it is open
         Unbuilt (1,:) string = string.empty(1,0)  % stages still to build
         BuildTimer              % builds them, one per tick, after launch
@@ -249,7 +251,7 @@ classdef RamanApp < handle
     end
 
     properties (Constant)
-        Version = "0.1.0"
+        Version = "0.1.1"
     end
 
     properties (Dependent, Hidden)
@@ -713,14 +715,19 @@ classdef RamanApp < handle
             g.RowHeight = {40, 14, n*41 + 6, '1x', 24};
             g.Padding = [12 14 12 10]; g.RowSpacing = 6;
 
-            top = uigridlayout(g, [1 2], ColumnWidth={34, '1x'}, ColumnSpacing=8, ...
+            top = uigridlayout(g, [1 3], ColumnWidth={34, '1x', 26}, ColumnSpacing=8, ...
                 Padding=[0 0 0 0], BackgroundColor=th.Navy);
             top.Layout.Row = 1;
             logo = uiimage(top, ScaleMethod="fit");
             ic = fullfile(app.iconDir(), "..", "RamanSuite_48.png");
             if isfile(ic), logo.ImageSource = ic; end
-            uilabel(top, Text="RamanSuite", FontSize=17, FontWeight="bold", ...
+            name = uilabel(top, Text="RamanSuite", FontSize=17, FontWeight="bold", ...
                 FontName=fn, FontColor=[1 1 1]);
+            % A chevron folds the rail to its stage icons and opens it again
+            % (Ctrl+B): an icon in the rail's own colour, not a boxed button.
+            fold = uiimage(top, ScaleMethod="fit", ImageSource=app.railFoldIcon(false), ...
+                ImageClickedFcn=@(~,~) app.toggleRail());
+            fold.Layout.Row = 1; fold.Layout.Column = 3;
             v = uilabel(g, Text="v" + app.Version, FontSize=10, ...
                 FontName=fn, FontColor=th.NavyText);
             v.Layout.Row = 2;
@@ -750,16 +757,25 @@ classdef RamanApp < handle
                 'muted', {false, false}, ...
                 'tip', {"What the stage you are on does: what it needs and what it leaves behind", ...
                         "Theme (light, dark, system), saving, this machine's hardware, recent projects"}));
+
+            app.RailParts = struct('outer', parent, 'grid', g, 'top', top, 'fold', fold, ...
+                'hide', {{logo, name, v, holder, app.Ctrl.railLinks.Html}}, 'n', n);
+            app.toggleRail(logical(raman.app.Prefs.get("RailFolded", false)), false);
         end
 
         function items = railItems(app)
             %RAILITEMS  The stage rail's rows: icon, number and name, the hint.
+            %   Folded, the icons alone, and the name leads the tooltip.
             n = numel(app.StageOrder);
+            labels = app.StageLabel; tips = app.StageHint(:)' + "   (Ctrl+" + string(1:n) + ")";
+            if app.RailFolded
+                tips = regexprep(labels, "\s+", " ") + newline + tips;
+                labels = repmat("", 1, n);
+            end
             items = struct('key', cellstr(app.StageOrder), ...
-                'label', cellstr(app.StageLabel), 'icon', cellstr(app.StageOrder), ...
+                'label', cellstr(labels), 'icon', cellstr(app.StageOrder), ...
                 'checked', repmat({[]}, 1, n), 'note', repmat({""}, 1, n), ...
-                'muted', repmat({false}, 1, n), 'tip', cellstr(app.StageHint(:)' + ...
-                "   (Ctrl+" + string(1:n) + ")"));
+                'muted', repmat({false}, 1, n), 'tip', cellstr(tips));
         end
 
         function onRailLink(app, key)
@@ -785,6 +801,69 @@ classdef RamanApp < handle
     end
 
     methods
+        function toggleRail(app, folded, remember)
+            %TOGGLERAIL  Fold the sidebar to a strip of stage icons, or open it
+            %   again (Ctrl+B, or its << and >> button); the choice is kept
+            %   for next time.
+            arguments
+                app
+                folded (1,1) logical = ~app.RailFolded
+                remember (1,1) logical = true
+            end
+            P = app.RailParts;
+            if ~isfield(P, "grid") || ~isgraphics(P.grid), return, end
+            app.RailFolded = folded;
+            vis = matlab.lang.OnOffSwitchState(~folded);
+            for k = 1:numel(P.hide)
+                if isgraphics(P.hide{k}), P.hide{k}.Visible = vis; end
+            end
+            if folded
+                P.outer.ColumnWidth{1} = 60;
+                P.grid.RowHeight = {40, 0, P.n*41 + 6, '1x', 0};
+                P.grid.Padding = [8 14 8 10];
+                P.top.ColumnWidth = {0, 0, '1x'};
+                P.fold.ImageSource = app.railFoldIcon(true); P.fold.Tooltip = "Show the sidebar   (Ctrl+B)";
+            else
+                P.outer.ColumnWidth{1} = 196;
+                P.grid.RowHeight = {40, 14, P.n*41 + 6, '1x', 24};
+                P.grid.Padding = [12 14 12 10];
+                P.top.ColumnWidth = {34, '1x', 26};
+                P.fold.ImageSource = app.railFoldIcon(false); P.fold.Tooltip = "Hide the sidebar   (Ctrl+B)";
+            end
+            if ~isempty(app.Rail)
+                sel = ""; if ~isempty(app.Stage), sel = string(app.Stage); end
+                app.Rail.update(app.railItems(), sel);
+            end
+            if remember
+                raman.app.Prefs.set("RailFolded", folded);
+                app.relayout();
+            end
+        end
+
+        function w = railWidth(app)
+            %RAILWIDTH  How wide the sidebar is now: folded or open.
+            w = 196;
+            if app.RailFolded, w = 60; end
+        end
+
+        function f = railFoldIcon(~, folded)
+            %RAILFOLDICON  The fold chevron (pointing left; right when FOLDED),
+            %   drawn in the rail's text colour for the theme in use.
+            th = raman.app.ui.Theme.colors();
+            hex = sprintf("%02X%02X%02X", round(255 * th.NavyText));
+            pts = "15,5 8,12 15,19"; nm = "fold";
+            if folded, pts = "9,5 16,12 9,19"; nm = "open"; end
+            f = fullfile(tempdir, "ramansuite_rail_" + nm + "_" + hex + ".svg");
+            if ~isfile(f)
+                fid = fopen(f, "w");
+                if fid < 0, f = ""; return, end
+                fprintf(fid, ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 30 30" ' ...
+                    'fill="none" stroke="#%s" stroke-width="2" stroke-linecap="round" ' ...
+                    'stroke-linejoin="round"><polyline points="%s"/></svg>'], hex, pts);
+                fclose(fid);
+            end
+        end
+
         function showStatus(app, txt)
             %SHOWSTATUS  The status pane: the message's first phrase, whole
             %   message as the tooltip. Every message is in the log too.
@@ -976,7 +1055,7 @@ classdef RamanApp < handle
             % In design pixels, like every size the stages ask for: the
             % window's scale (Theme.scaleTo) is applied when they are set.
             s = raman.app.ui.Theme.scaleOf(app.Fig);
-            W = app.Fig.Position(3) / s - 196 - 24;  % less the rail and gaps
+            W = app.Fig.Position(3) / s - app.railWidth() - 24;  % less the rail and gaps
             for k = 1:numel(app.Splits)
                 g = app.Splits(k).Grid;
                 if ~isvalid(g), continue, end

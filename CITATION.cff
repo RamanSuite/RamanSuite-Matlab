@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use RamanSuite in your research, please cite it as below, giving the version you used."
 type: software
 title: "RamanSuite for MATLAB: Raman spectroscopy analysis from raw counts to physics"
-version: "0.1.0"
-date-released: "2026-12-30"
+version: "0.1.1"
+date-released: "2026-12-31"
 license: MIT
 authors:
   - family-names: Farswan

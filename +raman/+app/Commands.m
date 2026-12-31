@@ -63,6 +63,7 @@ classdef Commands < handle
                 % Under construction: hidden from the menu (Menu "") until finished
                 row("habits",      "", "What it has learned...", "",       "",        @() app.Habits.show()); ...
                 row("forget",      "Edit", "Forget recent projects", "",       "",        @() obj.forgetRecent()); ...
+                row("rail",        "Edit", "Hide or show the sidebar", "ctrl+b", "",      @() app.toggleRail()); ...
                 ...
                 % The Data cleaning menu is hidden for now (Menu ""): the commands
                 % and the cleaning window stay. Put "Data cleaning" back in
@@ -128,7 +129,7 @@ classdef Commands < handle
             end
             % Separators where one group of commands ends and the next begins.
             obj.separate("quit"); obj.separate("undoClean"); obj.separate("prefs");
-            obj.separate("provenance"); obj.separate("forget");
+            obj.separate("provenance"); obj.separate("forget"); obj.separate("rail");
             obj.separate("home"); obj.separate("updates"); obj.separate("about");
 
             obj.Recent = uimenu(parent.File, Text="Recent projects", ...

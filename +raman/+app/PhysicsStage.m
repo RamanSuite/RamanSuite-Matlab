@@ -187,8 +187,12 @@ classdef PhysicsStage < raman.app.Stage
             % The model being fitted, typeset: it follows the quantity and the
             % decay chosen above.
             r = r + 1;
-            ax = uiaxes(lg, Visible="off", HitTest="off", Toolbar=[], ...
+            % Its toolbar hidden, not removed: with Toolbar=[] MATLAB's own
+            % toolbar upkeep fails on every resize ("setPosition" for a
+            % GraphicsPlaceholder), in R2024b when a project opens.
+            ax = uiaxes(lg, Visible="off", HitTest="off", ...
                 XLim=[0 1], YLim=[0 1]);
+            if ~isempty(ax.Toolbar), ax.Toolbar.Visible = "off"; end
             ax.Interactions = [];
             disableDefaultInteractivity(ax);
             place(ax, r, [1 4]);

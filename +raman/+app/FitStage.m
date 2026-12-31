@@ -513,12 +513,17 @@ classdef FitStage < raman.app.Stage
             par = uipanel(g, BackgroundColor=th.Card, BorderType="line");
             pp = uigridlayout(par, [2 1], Padding=[8 4 8 6], RowSpacing=4);
             pp.RowHeight = {28, '1x'};
-            hd = uigridlayout(pp, [1 8], Padding=[0 0 0 0], ColumnSpacing=6);
-            hd.ColumnWidth = {'fit', '1x', 'fit', 'fit', 'fit', 'fit', 'fit', 'fit'};
+            hd = uigridlayout(pp, [1 9], Padding=[0 0 0 0], ColumnSpacing=6);
+            hd.ColumnWidth = {'fit', '1x', 'fit', 'fit', 'fit', 'fit', 'fit', 'fit', 'fit'};
             uilabel(hd, Text="Parameters", FontWeight="bold", FontSize=13, ...
                 FontColor=[0.20 0.28 0.42]);
             obj.App.Ctrl.paramNote = uilabel(hd, Text="", FontSize=11, FontColor=th.Muted);
             obj.peakFitButtons(hd);
+            uibutton(hd, Text="Copy", ...
+                Tooltip="Copy every parameter to the clipboard, as a table to paste " + ...
+                        "into a spreadsheet: term, name, parameter, value, its " + ...
+                        "standard error once fitted, bounds and fixed", ...
+                ButtonPushedFcn=@(~,~) obj.copyParams());
             uibutton(hd, Text="Background tool...", ...
                 Tooltip="Model the background on its own: the spectrum with " + ...
                         "its peaks masked, any number of background models " + ...
@@ -1490,6 +1495,18 @@ classdef FitStage < raman.app.Stage
         end
 
         function clearModel(obj)
+            %CLEARMODEL  Every term gone, and the fits made with them. The
+            %   names given to the terms removed go too, so a new peak
+            %   (labelled lorentzian1 again) does not inherit one; once peaks
+            %   have been followed (stage 4) the names are theirs, and kept.
+            %   Ctrl+Z brings the terms back, and once more, their names.
+            app = obj.App;
+            named = intersect(string(fieldnames(app.PeakNames))', app.Model.labels);
+            if ~isempty(named) && isempty(app.Tracks)
+                app.remember("peak names", @() app.PeakNames, @(S) obj.putPeakNames(S));
+                app.PeakNames = rmfield(app.PeakNames, cellstr(named));
+                app.IO.savePeakNames();
+            end
             obj.App.Model = raman.fit.Model();
             obj.App.FitResult = [];
             obj.App.Fits = [];
@@ -1497,6 +1514,13 @@ classdef FitStage < raman.app.Stage
             obj.App.refreshParamTable();
             obj.refreshFitPlot();
             obj.App.say("Model cleared.");
+        end
+
+        function putPeakNames(obj, S)
+            %PUTPEAKNAMES  The terms' names as they were (Ctrl+Z after Clear model).
+            obj.App.PeakNames = S;
+            obj.App.IO.savePeakNames();
+            obj.App.refreshParamTable();
         end
 
         function resetModelValues(obj)
@@ -3923,6 +3947,45 @@ classdef FitStage < raman.app.Stage
             head = strjoin(string(T.Properties.VariableNames), char(9));
             body = compose(strjoin(repmat("%.10g", 1, width(T)), char(9)), T{:,:});
             txt = strjoin([head; body], newline);
+        end
+
+        function copyParams(obj)
+            %COPYPARAMS  Every parameter on the clipboard, tab separated with
+            %   a header row: Term, Name, Parameter, Value, Std error (when
+            %   this spectrum has been fitted with this model), Lower, Upper,
+            %   Fixed.
+            M = obj.App.Model;
+            if M.nTerms == 0
+                uialert(obj.App.Fig, "Add a peak or a background first.", "Nothing to copy");
+                return
+            end
+            R = obj.App.FitResult;
+            se = [];
+            if ~isempty(R) && obj.sameSpectrum(R, obj.fitSpectrumNow()) && ...
+                    isequal(R.Model.paramNames, M.paramNames) && numel(R.SE) == numel(M.paramNames)
+                se = R.SE;
+            end
+            g = @(v) string(sprintf("%.10g", v));
+            head = ["Term" "Name" "Parameter" "Value"];
+            if ~isempty(se), head(end+1) = "Std error"; end
+            lines = strjoin([head "Lower" "Upper" "Fixed"], char(9));
+            k = 0;
+            for t = 1:M.nTerms
+                T = M.Terms(t);
+                pn = reshape(string(T.Comp.paramNames), 1, []);
+                for p = 1:numel(pn)
+                    k = k + 1;
+                    r = [string(T.Label), obj.App.peakName(T.Label), pn(p), g(T.P0(p))];
+                    if ~isempty(se), r(end+1) = g(se(k)); end %#ok<AGROW>
+                    fx = "no"; if T.Fixed(p), fx = "yes"; end
+                    r = [r, g(T.Lower(p)), g(T.Upper(p)), fx]; %#ok<AGROW>
+                    lines(end+1) = strjoin(r, char(9)); %#ok<AGROW>
+                end
+            end
+            clipboard("copy", char(strjoin(lines, newline)));
+            extra = "";
+            if ~isempty(se), extra = " with their standard errors"; end
+            obj.App.say("Copied %d parameters of %d terms%s to the clipboard.", k, M.nTerms, extra);
         end
 
         function copyFitData(obj)

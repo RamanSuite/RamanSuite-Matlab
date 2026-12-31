@@ -3,6 +3,16 @@
 Newest first. Each release is a `## <version> · <day> <Month> <year>` section, and its tag is
 `v<version>`. `tools/buildApp` builds only a version that has its section here.
 
+## 0.1.1 · 31 December 2026
+
+### In this release
+
+* Stable release, recommended for everyone: install it over 0.1.0, your projects and settings are kept.
+* The sidebar folds to icons: the arrow at its top, Ctrl+B, or Edit > Hide or show the sidebar. The choice is remembered.
+* Copy, in the Parameters header, puts every parameter on the clipboard as a table to paste into a spreadsheet: term, name, value, standard error once fitted, bounds and fixed.
+* Clear model also clears the names given to the peaks it removes, so a new peak does not inherit one. Ctrl+Z brings them back.
+* Fixed: in R2024b, errors from the plot toolbar ("setPosition") when a project opened or the window was resized.
+
 ## 0.1.0 · 30 December 2026
 
 ### In this release
